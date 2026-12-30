@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>三尺讲台 · WorkBuddy 版</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif; }
+  body { display: flex; flex-direction: column; background: #fff; color: #1f2329; }
+  .bar { display: flex; align-items: center; gap: 10px; padding: 8px 14px; border-bottom: 1px solid #e5e6eb; background: #fff; }
+  .logo { width: 28px; height: 28px; border-radius: 8px; background: linear-gradient(135deg,#4d8bff,#2f6df6); color: #fff;
+          display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 600; flex-shrink: 0; }
+  .titles h1 { margin: 0; font-size: 14px; font-weight: 600; }
+  .titles p { margin: 1px 0 0; font-size: 11px; color: #8f959e; }
+  .spacer { flex: 1; }
+  .btn { height: 28px; padding: 0 12px; border: 1px solid #2f6df6; border-radius: 6px; background: #2f6df6; color: #fff;
+         font-size: 12px; cursor: pointer; font-family: inherit; }
+  .btn.ghost { background: #fff; color: #646a73; border-color: #e5e6eb; }
+  .btn:hover { opacity: .88; }
+  .main { flex: 1; min-height: 0; position: relative; }
+  .frame { width: 100%; height: 100%; border: 0; display: block; }
+  .status { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+            gap: 12px; background: #fff; text-align: center; padding: 24px; }
+  .status[hidden] { display: none; }
+  .status .spinner { width: 26px; height: 26px; border: 2.5px solid #dbe0e8; border-top-color: #2f6df6;
+                     border-radius: 50%; animation: spin .8s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .status h3 { margin: 0; font-size: 14px; font-weight: 600; }
+  .status p { margin: 0; font-size: 12.5px; color: #8f959e; line-height: 1.8; }
+  .status.error .spinner { display: none; }
+</style>
+</head>
+<body>
+  <header class="bar">
+    <div class="logo">教</div>
+    <div class="titles">
+      <h1>三尺讲台</h1>
+      <p>本地备课工作台 · 与 DSH 版共用课程数据</p>
+    </div>
+    <div class="spacer"></div>
+    <button class="btn ghost" id="btn-open">在新窗口打开</button>
+    <button class="btn" id="btn-refresh">刷新</button>
+  </header>
+  <main class="main">
+    <div class="status" id="status">
+      <div class="spinner"></div>
+      <h3 id="status-title">正在启动三尺讲台…</h3>
+      <p id="status-desc">正在连接本机服务</p>
+    </div>
+    <iframe class="frame" id="frame" title="三尺讲台"></iframe>
+  </main>
+<script>
+const API = `http://127.0.0.1:${location.port || 17890}`;
+const frame = document.getElementById('frame');
+const statusBox = document.getElementById('status');
+const statusTitle = document.getElementById('status-title');
+const statusDesc = document.getElementById('status-desc');
+let ready = false;
+
+function setStatus(title, desc, isError) {
+  statusTitle.textContent = title;
+  statusDesc.textContent = desc;
+  statusBox.hidden = false;
+  statusBox.classList.toggle('error', !!isError);
+}
+
+async function probe() {
+  const res = await fetch(`${API}/api/paths`, { cache: 'no-store' });
+  if (!res.ok) throw new Error('HTTP ' + res.status);
+  return res.json();
+}
+
+async function init() {
+  statusBox.hidden = false;
+  let ok = false;
+  for (let attempt = 0; attempt < 40; attempt += 1) {
+    try {
+      await probe();
+      ok = true;
+      break;
+    } catch {
+      setStatus('正在启动三尺讲台…', `等待本机服务就绪（第 ${attempt + 1} 次尝试）`, false);
+      await new Promise((r) => setTimeout(r, 500));
+    }
+  }
+  if (!ok) {
+    setStatus('无法连接本机服务', '请确认「三尺讲台」扩展已启用，或点击刷新重试。', true);
+    return;
+  }
+  ready = true;
+  frame.src = `${API}/`;
+  statusBox.hidden = true;
+}
+
+document.getElementById('btn-refresh').addEventListener('click', () => {
+  if (ready) {
+    frame.contentWindow?.location.reload();
+  } else {
+    init();
+  }
+});
+document.getElementById('btn-open').addEventListener('click', () => window.open(`${API}/`, '_blank'));
+init();
+</script>
+</body>
+</html>

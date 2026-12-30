@@ -1,0 +1,7 @@
+{
+  "extensionId": "three-podium-workbuddy",
+  "version": "1.0.0",
+  "kind": "builtin",
+  "grantedPermissions": ["*"],
+  "status": "active"
+}

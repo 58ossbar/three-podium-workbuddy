@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "three-podium": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "three-podium-workbuddy@1.0.0"],
+      "runtime": { "type": "node", "version": ">=18.0.0" },
+      "npmRegistry": "https://registry.npmjs.org"
+    }
+  }
+}

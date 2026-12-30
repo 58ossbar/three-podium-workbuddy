@@ -1,0 +1,15 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "three-podium": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["${PLUGIN_ROOT}/bin/mcp.js"],
+      "cwd": "${PLUGIN_ROOT}",
+      "env": {
+        "THREE_PODIUM_PORT": "17890",
+        "THREE_PODIUM_WEB_URL": "http://127.0.0.1:17890/"
+      }
+    }
+  }
+}

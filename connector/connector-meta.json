@@ -1,0 +1,22 @@
+{
+  "name": "三尺讲台",
+  "name_zh": "三尺讲台",
+  "name_en": "Three Podium",
+  "description": "教师本地备课工作台：课程骨架、教材正文、作业试卷、成绩分析与学校报告、活教材思维导图，数据全部保存在本机。",
+  "description_zh": "教师本地备课工作台：课程骨架、教材正文、作业试卷、成绩分析与学校报告、活教材思维导图，数据全部保存在本机。",
+  "description_en": "A local-first lesson preparation workbench for teachers: course outlines, textbooks, assignments, grade analysis, school reports and mind maps, all stored on your own computer.",
+  "source": "three-podium",
+  "type": "mcp",
+  "version": "1.0.0",
+  "examples_zh": [
+    "打开我的《C语言程序设计》课程，按第3章正文写一份教案草案",
+    "把这门课的作业导出成超星学习通智能导入格式",
+    "导入计科2601的成绩表，生成课程考核试卷分析表和课程教学总结"
+  ],
+  "examples_en": [
+    "Open my C Programming course and draft a lesson plan for Chapter 3",
+    "Export this course's homework in Chaoxing smart-import format",
+    "Import grades for Class CS2601 and generate the school analysis report"
+  ],
+  "minWorkbuddyVersion": "5.0.0"
+}

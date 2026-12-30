@@ -1,0 +1,11 @@
+{
+  "meta": {
+    "title": "Three-feet podium",
+    "description": "A teacher's lesson-preparation workbench: advance by chapter, task and class hour, with spec-pack driven skeletons and teaching plans, task books, lesson plans and cases.",
+    "detail": "docs/DETAIL.md"
+  },
+  "lessonWorkbench": {
+    "panelTitle": "Three-feet podium",
+    "emptyHint": "Pick a spec pack to start a course; the skeleton follows its levels."
+  }
+}

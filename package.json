@@ -1,0 +1,46 @@
+{
+  "name": "three-podium-workbuddy",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "三尺讲台 WorkBuddy 版：本地 MCP 连接器 + 本地 Web App + 备课技能",
+  "bin": {
+    "three-podium-workbuddy": "bin/mcp.js"
+  },
+  "files": [
+    "bin/",
+    "lib/",
+    "packs/",
+    "locale/",
+    "dist/client.js",
+    "src/index.html",
+    "src/host.js",
+    "src/host.css",
+    "src/vendor/react.js",
+    "icon.svg",
+    "README.md"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org"
+  },
+  "scripts": {
+    "sync": "node scripts/sync-core.mjs",
+    "build": "npm run sync && node scripts/build-vendor.mjs",
+    "start": "node bin/serve.js",
+    "mcp": "node bin/mcp.js",
+    "install:local": "node scripts/install-local.mjs",
+    "dist": "node scripts/make-dist.mjs",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "katex": "^0.16.22",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "three-podium-workbuddy",
+  "version": "1.0.0",
+  "description": "三尺讲台 WorkBuddy 版：完整复用 DSH 版内核与界面，提供课程骨架、教材正文、作业试卷、超星导入、成绩分析、学校报告、模板设计器与活教材思维导图，数据全部保存在本机。",
+  "author": {
+    "name": "三尺讲台"
+  },
+  "license": "MIT",
+  "keywords": ["education", "lesson-prep", "grade-analysis", "mindmap", "local-first"],
+  "commands": "./commands/",
+  "agents": "./agents/",
+  "skills": "./skills/",
+  "mcpServers": "./mcp.json",
+  "extensions": {
+    "ai.workbuddy": {
+      "schemaVersion": "1.0.0",
+      "display": {
+        "displayName": {
+          "zh": "三尺讲台 · WorkBuddy 版",
+          "en": "Three Podium for WorkBuddy"
+        },
+        "description": {
+          "zh": "本地备课工作台：课程骨架、活教材、思维导图、成绩分析与学校报告、模板设计器，与 DSH 版共用同一份本地数据。",
+          "en": "Local-first lesson workbench: course outlines, living textbook, mind maps, grade analysis, school reports and template designer, sharing local data with the DSH edition."
+        }
+      },
+      "connectors": [
+        {
+          "id": "three-podium-workbuddy.three-podium",
+          "name": "three-podium",
+          "displayName": {
+            "zh": "三尺讲台",
+            "en": "Three Podium"
+          },
+          "description": {
+            "zh": "通过本机 MCP 服务读写课程、教材、作业试卷、成绩分析与报告，并提供本机网页界面。",
+            "en": "Read and write courses, textbooks, assignments, grades and reports through a local MCP service with a local web UI."
+          },
+          "provider": "three-podium-workbuddy-local"
+        }
+      ]
+    }
+  }
+}

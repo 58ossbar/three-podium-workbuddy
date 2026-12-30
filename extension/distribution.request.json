@@ -1,0 +1,4 @@
+{
+  "$schema": "https://schemas.workbuddy.ai/extension-distribution-request.v1.json",
+  "grantedPermissions": ["*"]
+}

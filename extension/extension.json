@@ -1,0 +1,20 @@
+{
+  "id": "three-podium-workbuddy",
+  "name": "三尺讲台 · WorkBuddy 版",
+  "version": "1.0.0",
+  "description": "三尺讲台完整本地备课工作台：课程骨架、活教材、思维导图、成绩分析、三份学校材料与报告模板设计器，与 DSH 版共用本地数据。",
+  "service": {
+    "entry": "./server/index.cjs",
+    "process": "fork"
+  },
+  "ui": {
+    "entry": {
+      "title": "三尺讲台",
+      "icon": "./assets/icon.svg",
+      "url": "./ui/index.html",
+      "placement": "sidebar",
+      "openInWindow": false,
+      "keepAlive": true
+    }
+  }
+}
